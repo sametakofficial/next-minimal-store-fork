@@ -1,5 +1,5 @@
 import { products } from '@/lib/products';
-import PDP from './pdp';
+import { Store } from '@/components/store';
 
 export async function generateStaticParams() {
   return products.map((product) => ({
@@ -7,11 +7,13 @@ export async function generateStaticParams() {
   }));
 }
 
+// A product URL opens the same page with the product on top of the list,
+// so a reload or a shared link keeps the list underneath.
 export default async function ProductPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const slug = (await params).slug;
-  return <PDP slug={slug} />;
+  return <Store initialSlug={slug} />;
 }

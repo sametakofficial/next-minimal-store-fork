@@ -4,8 +4,9 @@ import { Metadata, Viewport } from 'next';
 import { CartProvider } from '@/components/cart-context';
 
 export const metadata: Metadata = {
-  title: 'Evsev',
-  description: 'Masa Sandalye',
+  title: 'Evsev · Halı ve Yolluk',
+  description: 'Halı ve yolluk modelleri. Sipariş: 0212 923 47 56',
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
@@ -18,10 +19,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="tr">
       <body className={`${GeistMono.className}`}>
         <CartProvider>
-          <div className="flex flex-col min-h-screen h-screen mx-5 overflow-y-scroll">
+          <div
+            id="scroller"
+            className="flex flex-col min-h-screen h-screen mx-5 overflow-y-scroll"
+          >
             {children}
           </div>
         </CartProvider>

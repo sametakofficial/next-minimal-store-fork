@@ -8,24 +8,27 @@ import { useCart } from './cart-context';
 interface HeaderProps {
   isBackVisible: boolean;
   onBack: any;
+  center?: React.ReactNode;
 }
 
-export function Header({ isBackVisible, onBack }: HeaderProps) {
+export function Header({ isBackVisible, onBack, center }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { items } = useCart();
 
-  const totalQuantity = items.reduce((total, item) => total + item.quantity, 0);
+  // Runner lengths are metres, so count order lines rather than quantities.
+  const totalQuantity = items.length;
 
   return (
     <nav className="flex items-center justify-between py-0 px-5 fixed top-0 left-0 right-0 z-10 bg-white">
       <div className="flex items-center">
         <MainMenu isBackVisible={isBackVisible} onBack={onBack} />
       </div>
+      {center}
       <div className="flex items-center">
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           className="relative z-20 size-12 flex items-center justify-center"
-          aria-label="Cart"
+          aria-label="Sipariş listesi"
         >
           <svg
             className="size-6"

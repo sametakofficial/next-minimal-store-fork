@@ -7,16 +7,19 @@ import { Cart } from '@/components/cart';
 import { type Product } from '@/lib/products';
 import { useCart } from './cart-context';
 
-export const SIZES = [
-  { label: 'S-M', value: 0 },
-  { label: 'M-L', value: 1 },
-  { label: 'XL-XXL', value: 2 },
+// Runners are cut from the roll: the "size" picked here is the width in cm.
+export const WIDTHS = [
+  { label: '80', value: 80 },
+  { label: '100', value: 100 },
+  { label: '120', value: 120 },
+  { label: '150', value: 150 },
 ];
 
 export function AddToCart({ product }: { product: Product }) {
   const [isSelectingSize, setIsSelectingSize] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const { addToCart } = useCart();
+  const byMetre = product.unit === 'm2';
 
   const handleAddToCart = useCallback(
     (size: number) => {
@@ -27,11 +30,7 @@ export function AddToCart({ product }: { product: Product }) {
     [addToCart, product],
   );
 
-  const productName = product.id
-    .split('-')
-    .slice(0, -1)
-    .join('-')
-    .toUpperCase();
+  const productName = 'LİSTEYE EKLE';
 
   return (
     <motion.div
@@ -46,7 +45,7 @@ export function AddToCart({ product }: { product: Product }) {
           initial={false}
           animate={isSelectingSize ? 'selecting' : 'idle'}
         >
-          {/* Product Name / Select Size */}
+          {/* Product Name / Select Width */}
           <motion.div
             className="h-8 relative w-full flex justify-center items-center overflow-hidden"
             variants={{
@@ -55,7 +54,7 @@ export function AddToCart({ product }: { product: Product }) {
             }}
           >
             <motion.p
-              className="font-medium font-mono uppercase absolute inset-0 flex items-center justify-center"
+              className="font-medium font-mono uppercase absolute inset-0 flex items-center justify-center text-center truncate"
               variants={{
                 idle: { y: 0 },
                 selecting: { y: '-100%' },
@@ -73,7 +72,7 @@ export function AddToCart({ product }: { product: Product }) {
               transition={{ type: 'tween', ease: 'easeInOut', duration: 0.2 }}
             >
               <div className="w-8" />
-              <p className="font-medium font-mono uppercase">SELECT SIZE</p>
+              <p className="font-medium font-mono uppercase">EN SEÇ (CM)</p>
               <motion.div
                 className="size-8"
                 variants={{
@@ -85,7 +84,7 @@ export function AddToCart({ product }: { product: Product }) {
                 <button
                   onClick={() => setIsSelectingSize(false)}
                   className="w-full h-full flex items-center justify-center"
-                  aria-label="Close size selector"
+                  aria-label="En seçimini kapat"
                 >
                   <X className="size-5" />
                 </button>
@@ -93,16 +92,16 @@ export function AddToCart({ product }: { product: Product }) {
             </motion.div>
           </motion.div>
 
-          {/* Plus Button / Size Buttons */}
+          {/* Plus Button / Width Buttons */}
           <motion.div className="mt-8 relative w-full h-12">
             <motion.button
-              onClick={() => setIsSelectingSize(true)}
+              onClick={() => (byMetre ? setIsSelectingSize(true) : handleAddToCart(0))}
               className="size-12 flex items-center justify-center bg-white absolute left-1/2 -translate-x-1/2"
               variants={{
                 idle: { opacity: 1 },
                 selecting: { opacity: 0 },
               }}
-              aria-label="Select size"
+              aria-label={byMetre ? 'En seç' : 'Listeye ekle'}
               aria-expanded={isSelectingSize}
             >
               <svg
@@ -128,24 +127,14 @@ export function AddToCart({ product }: { product: Product }) {
                   animate="visible"
                   exit="hidden"
                 >
-                  {SIZES.map((size, index) => (
+                  {WIDTHS.map((size, index) => (
                     <motion.button
                       key={size.value}
                       onClick={() => handleAddToCart(size.value)}
                       className="w-16 h-12 bg-transparent hover:bg-black hover:text-white transition-colors font-mono text-sm font-semibold"
                       variants={{
-                        hidden: {
-                          x: 'calc(50% - 32px)',
-                          y: 0,
-                          opacity: 0,
-                        },
+                        hidden: { y: 12, opacity: 0 },
                         visible: {
-                          x:
-                            index === 0
-                              ? '0'
-                              : index === 2
-                                ? 'calc(100% - 64px)'
-                                : 'calc(50% - 32px)',
                           y: 0,
                           opacity: 1,
                           transition: {

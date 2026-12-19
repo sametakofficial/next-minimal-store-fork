@@ -47,6 +47,13 @@ const bottomBarVariants = {
   },
 };
 
+const MENU_ITEMS = [
+  { label: 'YARDIM', href: '/help' },
+  { label: 'KOŞULLAR', href: '/terms' },
+  { label: 'GİZLİLİK', href: '/privacy' },
+  { label: 'HAKKINDA', href: '/about' },
+];
+
 interface MainMenuProps {
   isBackVisible: boolean;
   onBack: any;
@@ -96,10 +103,10 @@ export function MainMenu({ isBackVisible, onBack }: MainMenuProps) {
         className="p-2 z-20 relative size-12 flex items-center justify-center"
         onClick={handleClick}
         aria-expanded={menuState === MenuState.OPEN}
-        aria-label={menuState === MenuState.BACK ? 'Back' : 'Menu'}
+        aria-label={menuState === MenuState.BACK ? 'Geri' : 'Menü'}
       >
         <span className="sr-only">
-          {menuState === MenuState.BACK ? 'Back' : 'Menu'}
+          {menuState === MenuState.BACK ? 'Geri' : 'Menü'}
         </span>
 
         <div className="size-4 relative flex items-center justify-center">
@@ -132,21 +139,21 @@ export function MainMenu({ isBackVisible, onBack }: MainMenuProps) {
             exit={{ opacity: 0, x: -20 }}
           >
             <ul className="flex items-center space-x-2">
-              {['HELP', 'TERMS', 'PRIVACY', 'ABOUT'].map((item, index) => (
+              {MENU_ITEMS.map(({ label, href }, index) => (
                 <motion.li
-                  key={item}
+                  key={href}
                   className={`bg-white px-3 py-1 rounded ${
-                    item === 'PRIVACY' ? 'hidden sm:block' : ''
+                    href === '/privacy' ? 'hidden sm:block' : ''
                   }`}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.1 }}
                 >
                   <Link
-                    href={`/${item.toLowerCase()}`}
+                    href={href}
                     className="text-sm font-mono hover:opacity-70 transition-opacity whitespace-nowrap"
                   >
-                    {item}
+                    {label}
                   </Link>
                 </motion.li>
               ))}
