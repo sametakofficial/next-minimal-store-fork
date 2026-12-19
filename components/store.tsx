@@ -162,7 +162,14 @@ export function Store({ initialSlug }: { initialSlug?: string }) {
       <main className="flex-grow relative pt-16">
         <motion.div
           className="pb-16"
-          animate={{ opacity: selectedProduct ? 0 : 1 }}
+          // Hidden from the first paint when the page opens on a product, and fully
+          // hidden (not just transparent) while a product is open.
+          initial={false}
+          animate={
+            selectedProduct
+              ? { opacity: 0, transitionEnd: { visibility: 'hidden' } }
+              : { opacity: 1, visibility: 'visible' }
+          }
           transition={{ duration: 0.3 }}
           style={{ pointerEvents: selectedProduct ? 'none' : undefined }}
         >
@@ -176,7 +183,7 @@ export function Store({ initialSlug }: { initialSlug?: string }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 flex flex-col items-center bg-white bg-opacity-90 overflow-y-auto"
+              className="fixed inset-0 flex flex-col items-center bg-white overflow-y-auto"
               style={{
                 top: '0',
                 paddingTop: 'calc(48px + env(safe-area-inset-top))',
