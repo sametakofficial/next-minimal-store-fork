@@ -41,7 +41,7 @@ const Dot = ({ color }: { color: string }) => (
 
 export function TurTabs({ st, onChange }: { st: ListState | null; onChange: (tur: Tur) => void }) {
   return (
-    <div className="flex items-center gap-4 sm:gap-6 font-mono text-sm uppercase">
+    <div className="flex items-center gap-2.5 min-[360px]:gap-3 sm:gap-6 font-mono text-xs sm:text-sm uppercase">
       {TURS.map((t) => (
         <button
           key={t.k}

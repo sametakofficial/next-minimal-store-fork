@@ -149,6 +149,11 @@ export function Store({ initialSlug }: { initialSlug?: string }) {
       <Header
         isBackVisible={!!selectedProduct}
         onBack={handleBack}
+        onHome={() => {
+          if (selectedProduct) handleBack();
+          handleListChange(EMPTY);
+          scroller()?.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
         center={
           <TurTabs
             st={selectedProduct ? null : st}
