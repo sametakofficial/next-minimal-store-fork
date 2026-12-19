@@ -9,7 +9,7 @@ import { PHONE, PHONE_HREF, discount, money, subline, typeName } from '@/lib/cat
 
 const KIND_LABEL: Record<ImageKind, string> = { ana: 'ÜRÜN', oda: 'ODADA', doku: 'DESEN' };
 
-export function ProductView({ product }: { product: Product }) {
+export function ProductView({ product, morph }: { product: Product; morph: boolean }) {
   const [kind, setKind] = useState<ImageKind>('ana');
   const off = discount(product);
 
@@ -40,7 +40,7 @@ export function ProductView({ product }: { product: Product }) {
           maxWidth="100%"
           maxHeight="calc(100vh - 300px - env(safe-area-inset-top) - env(safe-area-inset-bottom))"
           className="w-full"
-          layoutId={`product-image-${product.id}`}
+          layoutId={morph ? `product-image-${product.id}` : undefined}
         />
         <motion.div
           className="flex gap-4 pt-3 font-mono text-xs"

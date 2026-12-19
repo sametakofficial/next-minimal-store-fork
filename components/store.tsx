@@ -36,6 +36,9 @@ export function Store({ initialSlug }: { initialSlug?: string }) {
   );
   const [st, setSt] = useState<ListState>(EMPTY);
   const [ready, setReady] = useState(false);
+  // A product opened by URL (reload, shared link) appears in place: no shared-layout
+  // morph and no enter animation. The morph is enabled on the first click in the list.
+  const [morph, setMorph] = useState(!initialSlug);
   const [_, startTransition] = useTransition();
   const stRef = useRef(st);
   stRef.current = st;
@@ -88,6 +91,7 @@ export function Store({ initialSlug }: { initialSlug?: string }) {
   }, []);
 
   const handleProductClick = (product: Product) => {
+    setMorph(true);
     startTransition(() => {
       setSelectedProduct(product);
       window.history.pushState({ fromList: true }, '', `/p/${product.id}`);
@@ -162,10 +166,10 @@ export function Store({ initialSlug }: { initialSlug?: string }) {
           transition={{ duration: 0.3 }}
           style={{ pointerEvents: selectedProduct ? 'none' : undefined }}
         >
-          <Catalog st={st} onChange={handleListChange} onProductClick={handleProductClick} />
+          <Catalog st={st} morph={morph} onChange={handleListChange} onProductClick={handleProductClick} />
         </motion.div>
 
-        <AnimatePresence>
+        <AnimatePresence initial={false}>
           {selectedProduct && (
             <motion.div
               key="product"
@@ -179,7 +183,7 @@ export function Store({ initialSlug }: { initialSlug?: string }) {
                 paddingBottom: 'env(safe-area-inset-bottom)',
               }}
             >
-              <ProductView product={selectedProduct} />
+              <ProductView product={selectedProduct} morph={morph} />
             </motion.div>
           )}
         </AnimatePresence>

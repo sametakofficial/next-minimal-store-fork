@@ -27,6 +27,7 @@ import {
 
 interface CatalogProps {
   st: ListState;
+  morph: boolean;
   onChange: (st: ListState) => void;
   onProductClick: (product: Product) => void;
 }
@@ -59,10 +60,12 @@ export function TurTabs({ st, onChange }: { st: ListState | null; onChange: (tur
 function ProductCard({
   product,
   priority,
+  morph,
   onClick,
 }: {
   product: Product;
   priority: boolean;
+  morph: boolean;
   onClick: () => void;
 }) {
   const off = discount(product);
@@ -71,7 +74,7 @@ function ProductCard({
       <ProductImage
         product={product}
         priority={priority}
-        layoutId={`product-image-${product.id}`}
+        layoutId={morph ? `product-image-${product.id}` : undefined}
       />
       <p className="font-medium text-center font-mono uppercase text-xs leading-snug line-clamp-2">
         {product.name}
@@ -90,10 +93,12 @@ function ProductCard({
 function Grid({
   list,
   firstPriority,
+  morph,
   onProductClick,
 }: {
   list: Product[];
   firstPriority: number;
+  morph: boolean;
   onProductClick: (p: Product) => void;
 }) {
   return (
@@ -103,6 +108,7 @@ function Grid({
           key={product.id}
           product={product}
           priority={i < firstPriority}
+          morph={morph}
           onClick={() => onProductClick(product)}
         />
       ))}
@@ -188,7 +194,7 @@ function ToneBanners({ st, list, onChange }: { st: ListState; list: Product[]; o
   );
 }
 
-export function Catalog({ st, onChange, onProductClick }: CatalogProps) {
+export function Catalog({ st, morph, onChange, onProductClick }: CatalogProps) {
   const list = sortProducts(filterProducts(st), st.sira);
   const g = st.g;
   const set = (patch: Partial<ListState>) => onChange({ ...st, ...patch });
@@ -239,19 +245,19 @@ export function Catalog({ st, onChange, onProductClick }: CatalogProps) {
           <span className="text-xs text-muted-foreground">{groups[v].length}</span>
           <span className="ml-auto text-xs opacity-60">Sadece bunlar →</span>
         </button>
-        <Grid list={groups[v]} firstPriority={gi === 0 ? 12 : 0} onProductClick={onProductClick} />
+        <Grid list={groups[v]} firstPriority={gi === 0 ? 12 : 0} morph={morph} onProductClick={onProductClick} />
       </section>
     ));
   } else if (plain && !st.sira && list.length > 8) {
     body = (
       <>
-        <Grid list={list.slice(0, 8)} firstPriority={8} onProductClick={onProductClick} />
+        <Grid list={list.slice(0, 8)} firstPriority={8} morph={morph} onProductClick={onProductClick} />
         <ToneBanners st={st} list={list} onChange={onChange} />
-        <Grid list={list.slice(8)} firstPriority={0} onProductClick={onProductClick} />
+        <Grid list={list.slice(8)} firstPriority={0} morph={morph} onProductClick={onProductClick} />
       </>
     );
   } else {
-    body = <Grid list={list} firstPriority={12} onProductClick={onProductClick} />;
+    body = <Grid list={list} firstPriority={12} morph={morph} onProductClick={onProductClick} />;
   }
 
   const chip = 'shrink-0 flex items-center gap-2 px-3 py-1.5 font-mono uppercase text-xs whitespace-nowrap';
